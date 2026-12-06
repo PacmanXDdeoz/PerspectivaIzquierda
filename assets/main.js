@@ -1,6 +1,6 @@
 // Perspectiva de Izquierda — JS principal (vanilla, sin dependencias)
 //
-// Bandera del anuncio/modal del último commit (assets/aviso.jpeg).
+// Bandera del anuncio/modal del último commit (assets/images/aviso.jpeg).
 // =========================================================================
 // Para REACTIVAR el anuncio automático en el futuro, cambia a `true`:
 //   const ENABLE_COMMIT_ANNOUNCEMENT = true;
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* ---------- Modal de aviso (assets/aviso.jpeg) ----------
+  /* ---------- Modal de aviso (assets/images/aviso.jpeg) ----------
      Ventana emergente oculta por defecto. Se abre automáticamente al cargar
      la página y se cierra al: pulsar la (X) de la esquina superior derecha,
      hacer clic en el fondo/overlay (fuera del contenido) o pulsar Escape.
@@ -159,11 +159,10 @@ document.addEventListener("DOMContentLoaded", () => {
     initAvisoModal();
   }
 
-  /* ---------- Galería: carrusel modal (fotos + videos) ----------
+  /* ---------- Galería: carrusel modal (fotos) ----------
      Datos en js/gallery-data.js → window.PI_GALLERY.
      Funciones: botones anterior/siguiente, miniaturas, swipe táctil,
-     teclado (←/→/Esc), cierre por clic fuera, y pausa automática de
-     los videos al cambiar de diapositiva o cerrar el modal. */
+     teclado (←/→/Esc) y cierre por clic fuera. */
   const initGallery = () => {
     const items = Array.isArray(window.PI_GALLERY) ? window.PI_GALLERY : [];
     const modal = document.querySelector("[data-gallery]");
@@ -172,6 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const track = modal && modal.querySelector("[data-gallery-track]");
     const thumbsWrap = modal && modal.querySelector("[data-gallery-thumbs]");
     const counter = modal && modal.querySelector("[data-gallery-counter]");
+    const captionEl = modal && modal.querySelector("[data-gallery-caption]");
     if (!modal || !openBtn || !viewport || !track || !thumbsWrap || !items.length) return;
 
     let index = 0;
@@ -181,77 +181,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* --- Construcción de slides y miniaturas --- */
     items.forEach((item, i) => {
-      const isVideo = item.type === "video";
       const slide = document.createElement("div");
-      slide.className = "pi-gallery__slide" + (isVideo ? " pi-gallery__slide--video" : "");
+      slide.className = "pi-gallery__slide";
       slide.setAttribute("role", "group");
       slide.setAttribute("aria-roledescription", "diapositiva");
       slide.setAttribute("aria-label", `Elemento ${i + 1} de ${items.length}`);
 
-      if (isVideo) {
-        const frame = document.createElement("div");
-        frame.className = "pi-gallery__video";
-        const iframe = document.createElement("iframe");
-        iframe.className = "pi-gallery__iframe";
-        iframe.title = item.title || `Video ${i + 1} — Perspectiva de Izquierda`;
-        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-        iframe.setAttribute("allowfullscreen", "");
-        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-        frame.appendChild(iframe);
-        slide.appendChild(frame);
-        slide.dataset.videoSrc = item.src;
-      } else {
-        const img = document.createElement("img");
-        img.className = "pi-gallery__img";
-        img.src = item.src;
-        img.alt = item.alt || `Fotografía ${i + 1} del movimiento`;
-        img.loading = "lazy";
-        img.decoding = "async";
-        slide.appendChild(img);
-      }
+      const img = document.createElement("img");
+      img.className = "pi-gallery__img";
+      img.src = item.src;
+      img.alt = item.alt || `Fotografía ${i + 1} del movimiento`;
+      img.loading = "lazy";
+      img.decoding = "async";
+      slide.appendChild(img);
       track.appendChild(slide);
       slides.push(slide);
 
       const thumb = document.createElement("button");
       thumb.type = "button";
-      thumb.className = "pi-gallery__thumb" + (isVideo ? " pi-gallery__thumb--video" : "");
-      thumb.setAttribute("aria-label", isVideo ? `Ver video ${i + 1}` : `Ver foto ${i + 1}`);
-      if (isVideo) {
-        thumb.innerHTML = '<span class="pi-gallery__thumb-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
-      } else {
-        const tImg = document.createElement("img");
-        tImg.src = item.src;
-        tImg.alt = "";
-        tImg.loading = "lazy";
-        thumb.appendChild(tImg);
-      }
+      thumb.className = "pi-gallery__thumb";
+      thumb.setAttribute("aria-label", `Ver foto ${i + 1}`);
+      const tImg = document.createElement("img");
+      tImg.src = item.src;
+      tImg.alt = "";
+      tImg.loading = "lazy";
+      thumb.appendChild(tImg);
       thumb.addEventListener("click", () => goTo(i));
       thumbsWrap.appendChild(thumb);
       thumbs.push(thumb);
     });
-
-    /* --- Videos: se carga el src solo al activar la diapositiva y se
-           pausa (postMessage API) al salir de ella o cerrar el modal --- */
-    const setVideoActive = (slide, active) => {
-      if (!slide || !slide.classList.contains("pi-gallery__slide--video")) return;
-      const iframe = slide.querySelector("iframe");
-      if (!iframe) return;
-      if (active) {
-        if (!iframe.getAttribute("src")) {
-          const base = slide.dataset.videoSrc || "";
-          iframe.src = base + (base.indexOf("?") === -1 ? "?" : "&") + "enablejsapi=1";
-        }
-      } else if (iframe.getAttribute("src")) {
-        try {
-          iframe.contentWindow.postMessage(
-            '{"event":"command","func":"pauseVideo","args":""}', "*"
-          );
-        } catch (err) {
-          // Sin API disponible: se descarta el src (detiene la reproducción).
-          iframe.removeAttribute("src");
-        }
-      }
-    };
 
     /* --- Render del estado actual --- */
     const render = () => {
@@ -261,7 +219,6 @@ document.addEventListener("DOMContentLoaded", () => {
         slide.classList.toggle("is-active", active);
         slide.setAttribute("aria-hidden", active ? "false" : "true");
         slide.toggleAttribute("inert", !active);
-        setVideoActive(slide, active);
       });
       thumbs.forEach((thumb, i) => {
         const active = i === index;
@@ -270,6 +227,10 @@ document.addEventListener("DOMContentLoaded", () => {
         else thumb.removeAttribute("aria-current");
       });
       if (counter) counter.textContent = `${index + 1} / ${items.length}`;
+      if (captionEl) {
+        const current = items[index] || {};
+        captionEl.textContent = current.caption || current.alt || "";
+      }
     };
 
     const goTo = (nextIndex) => {
@@ -291,7 +252,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const closeModal = () => {
-      setVideoActive(slides[index], false); // pausa el video activo
       modal.classList.remove("is-open");
       document.body.classList.remove("pi-gallery-open");
       if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();

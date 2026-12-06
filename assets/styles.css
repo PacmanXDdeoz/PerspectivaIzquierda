@@ -683,7 +683,7 @@ body.menu-open { overflow: hidden; }
 }
 .dark .sg-swatch .copy { color: var(--pi-gold); }
 
-/* ---------- Modal de aviso (assets/aviso.jpeg) ---------- */
+/* ---------- Modal de aviso (assets/images/aviso.jpeg) ---------- */
 /* Componente reutilizable: oculto por defecto, se muestra con la clase `.is-open`.
    Añadido 2026-09-25. No altera los estilos existentes. */
 .pi-modal {
@@ -785,11 +785,49 @@ body.modal-open { overflow: hidden; }
   .pi-modal__close:hover { transform: none; }
 }
 
+/* ---------- Frases decorativas del hero (marcas de agua) ----------
+   Tipografía cursiva serif, opacidad baja y detrás del contenido
+   (.hero-grid y .marquee tienen z-index: 1). position:absolute +
+   overflow:hidden en .hero-audaz garantiza cero desbordamiento. */
+.hero-phrase {
+  position: absolute;
+  z-index: 0; /* detrás de .hero-grid y .marquee (z-index: 1) */
+  margin: 0;
+  pointer-events: none;
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  color: var(--pi-gold);
+  opacity: .09;
+  /* Nunca invade la zona rayada (.hero-audaz::after empieza al 62%
+     del ancho) ni desborda: en pantallas estrechas salta a 2 líneas */
+  max-width: min(86vw, 42rem, calc(62% - 5vw - 16px));
+}
+.hero-phrase--1 {
+  top: clamp(10px, 3vh, 40px);
+  left: clamp(16px, 5vw, 80px);
+  font-size: clamp(1.35rem, 3.4vw, 3.25rem);
+}
+.hero-phrase--2 {
+  /* Lado izquierdo: en el fondo rayado (derecha) el texto se perdía */
+  left: clamp(16px, 5vw, 80px);
+  bottom: clamp(12px, 3vh, 44px);
+  font-size: clamp(1.05rem, 2.6vw, 2.4rem);
+}
+/* Tema claro: tinta guinda sobre fondo crema (contraste controlado) */
+body.theme-moderna .hero-phrase { color: var(--pi-guinda); opacity: .11; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-phrase { transition: none; }
+}
+
 /* ---------- Botón de cambio de tema (oscuro / claro) ---------- */
 /* Reemplaza al antiguo botón de texto "Variante moderna".
    Iconos locales (máscara CSS → heredan `currentColor`):
-   - assets/moon-svgrepo-com.svg → tema oscuro (predeterminado)
-   - assets/sun-svgrepo-com.svg  → tema claro                      */
+   - assets/icons/moon.svg → tema oscuro (predeterminado)
+   - assets/icons/sun.svg  → tema claro
+   (rutas relativas al CSS: assets/)                          */
 .pi-theme-toggle {
   position: relative;
   display: inline-flex;
@@ -838,12 +876,12 @@ body.dark .pi-theme-toggle:hover { background: var(--pi-gold); border-color: var
   mask-size: contain;
 }
 .pi-theme-toggle__icon--moon {
-  -webkit-mask-image: url("moon-svgrepo-com.svg");
-  mask-image: url("moon-svgrepo-com.svg");
+  -webkit-mask-image: url("icons/moon.svg");
+  mask-image: url("icons/moon.svg");
 }
 .pi-theme-toggle__icon--sun {
-  -webkit-mask-image: url("sun-svgrepo-com.svg");
-  mask-image: url("sun-svgrepo-com.svg");
+  -webkit-mask-image: url("icons/sun.svg");
+  mask-image: url("icons/sun.svg");
 }
 /* Tema claro (o sin clase): se muestra el sol */
 .pi-theme-toggle__icon--sun {
@@ -910,9 +948,20 @@ body.dark .pi-theme-toggle__icon--sun {
 }
 .gal-featured__img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  /* height:auto: anula el hint de alto del atributo height para que
+     aplique el aspect-ratio responsivo (foto vertical 900×1600) */
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center 50%;
   transition: transform .7s cubic-bezier(.2,.8,.2,1), filter .5s ease;
+}
+@media (min-width: 768px) {
+  .gal-featured__img {
+    aspect-ratio: 16 / 9;
+    /* Centrado en el pedestal del Ángel + estandarte (≈35–67% de la foto) */
+    object-position: center 52%;
+  }
 }
 .gal-featured__open:hover .gal-featured__img,
 .gal-featured__open:focus-visible .gal-featured__img {
@@ -1064,21 +1113,6 @@ body.dark .pi-theme-toggle__icon--sun {
   object-fit: contain;
   background: var(--pi-night);
 }
-.pi-gallery__video {
-  position: relative;
-  width: 100%;
-  max-width: calc(var(--stage-h) * 16 / 9);
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border: 1px solid var(--pi-guinda-bright);
-}
-.pi-gallery__iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
 
 /* Botones Anterior / Siguiente */
 .pi-gallery__nav {
@@ -1102,6 +1136,18 @@ body.dark .pi-theme-toggle__icon--sun {
 .pi-gallery__nav:focus-visible { outline: 3px solid var(--pi-gold); outline-offset: 3px; }
 .pi-gallery__nav--prev { left: 8px; }
 .pi-gallery__nav--next { right: 8px; }
+
+/* Pie de foto de la diapositiva activa (texto descriptivo del modal) */
+.pi-gallery__caption {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.78);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.pi-gallery__caption:empty { display: none; }
 
 /* Barra de miniaturas inferiores */
 .pi-gallery__thumbs {
@@ -1131,15 +1177,6 @@ body.dark .pi-theme-toggle__icon--sun {
 .pi-gallery__thumb:hover { opacity: 1; transform: translateY(-2px); }
 .pi-gallery__thumb.is-active { opacity: 1; border-color: var(--pi-gold); }
 .pi-gallery__thumb:focus-visible { outline: 2px solid var(--pi-gold); outline-offset: 2px; opacity: 1; }
-.pi-gallery__thumb-play {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--pi-gold);
-  background: var(--pi-night-2);
-}
 
 /* Bloquea el scroll de la página con el carrusel abierto */
 body.pi-gallery-open { overflow: hidden; }
@@ -1157,6 +1194,7 @@ body.pi-gallery-open { overflow: hidden; }
 }
 @media (max-width: 480px) {
   .pi-gallery__bar { padding: 10px 12px; }
+  .pi-gallery__caption { padding: 10px 12px; font-size: .8125rem; }
   .pi-gallery__thumbs { padding: 10px 12px; }
 }
 
