@@ -1,0 +1,8 @@
+# Perspectiva de Izquierda — robots.txt
+# Generado para GitHub Pages (usuario: PacmanXDdeoz, repo: PerspectivaIzquierda)
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://pacmanxddeoz.github.io/PerspectivaIzquierda/sitemap.xml

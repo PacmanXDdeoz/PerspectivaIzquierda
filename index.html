@@ -3,14 +3,79 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>PERSPECTIVA · Heberto Castillo</title>
-<meta name="description" content="Movimiento social y político. Una corriente con memoria, dignidad y futuro."/>
+
+<!-- ===== SEO básico ===== -->
+<title>Perspectiva de Izquierda | Movimiento Heberto Castillo</title>
+<meta name="description" content="Movimiento social y político Perspectiva de Izquierda, inspirado en el Ing. Heberto Castillo: memoria, dignidad, soberanía y futuro para México."/>
+<meta name="keywords" content="perspectiva de izquierda, heberto castillo, movimiento social, movimiento político, izquierda mexicana, soberanía nacional, justicia social, educación pública, memoria histórica, Ciudad de México"/>
+<meta name="robots" content="index, follow"/>
+<meta name="author" content="Perspectiva de Izquierda"/>
+<meta name="theme-color" content="#0a0505"/>
+<link rel="canonical" href="https://pacmanxddeoz.github.io/PerspectivaIzquierda/"/>
+<link rel="icon" type="image/png" href="assets/logo.png"/>
+
+<!-- ===== Open Graph (WhatsApp, Facebook, Telegram) ===== -->
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Perspectiva de Izquierda"/>
+<meta property="og:locale" content="es_MX"/>
+<meta property="og:title" content="Perspectiva de Izquierda | Movimiento Heberto Castillo"/>
+<meta property="og:description" content="Movimiento social y político con memoria, dignidad y futuro. Recuperamos el legado del Ing. Heberto Castillo para construir un México más justo y soberano."/>
+<meta property="og:image" content="https://i.ibb.co/HTDjFQyc/angel-independencia1.jpg"/>
+<meta property="og:url" content="https://pacmanxddeoz.github.io/PerspectivaIzquierda/"/>
+
+<!-- ===== Twitter / X Cards ===== -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Perspectiva de Izquierda | Movimiento Heberto Castillo"/>
+<meta name="twitter:description" content="Movimiento social y político con memoria, dignidad y futuro. Una izquierda con raíces, con causa y con rumbo."/>
+<meta name="twitter:image" content="https://i.ibb.co/HTDjFQyc/angel-independencia1.jpg"/>
+
+<!-- ===== Datos estructurados Schema.org (NGO) ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "Perspectiva de Izquierda — Ing. Heberto Castillo",
+  "alternateName": "Perspectiva de Izquierda",
+  "description": "Movimiento social y político mexicano inspirado en el Ing. Heberto Castillo: memoria histórica, dignidad, soberanía nacional y acción ciudadana.",
+  "url": "https://pacmanxddeoz.github.io/PerspectivaIzquierda/",
+  "logo": "https://pacmanxddeoz.github.io/PerspectivaIzquierda/assets/logo.png",
+  "image": "https://i.ibb.co/HTDjFQyc/angel-independencia1.jpg",
+  "email": "contacto@perspectivaizquierda.mx",
+  "foundingLocation": {
+    "@type": "Place",
+    "name": "Ciudad de México, México"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "México"
+  },
+  "knowsLanguage": "es-MX",
+  "founder": {
+    "@type": "Person",
+    "name": "Heberto Castillo Martínez",
+    "jobTitle": "Ingeniero"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/styles.css"/>
 </head>
 <body class="dark">
+  <!-- Restaura la preferencia de tema antes del primer pintado (evita parpadeo).
+       Tema oscuro = predeterminado; solo se aplica "light" si existe en localStorage. -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("pi-theme") === "light") {
+          document.body.classList.remove("dark");
+          document.body.classList.add("theme-moderna");
+        }
+      } catch (err) { /* sin localStorage: se mantiene el tema oscuro */ }
+    })();
+  </script>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#inicio" class="brand">
@@ -25,7 +90,10 @@
         <a href="#quienes-somos" class="link-underline">Quiénes Somos</a>
         <a href="#galeria" class="link-underline">Galería</a>
       </nav>
-      <button type="button" class="variant-toggle eyebrow" data-theme-toggle="moderno">Variante moderna</button>
+      <button type="button" class="pi-theme-toggle" data-theme-toggle aria-label="Cambiar tema" title="Cambiar tema" aria-pressed="false">
+        <span class="pi-theme-toggle__icon pi-theme-toggle__icon--moon" aria-hidden="true"></span>
+        <span class="pi-theme-toggle__icon pi-theme-toggle__icon--sun" aria-hidden="true"></span>
+      </button>
       <button type="button" class="menu-toggle" data-menu-toggle aria-label="Abrir menú">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
@@ -34,7 +102,10 @@
       <a href="#inicio">Inicio</a>
       <a href="#quienes-somos">Quiénes Somos</a>
       <a href="#galeria">Galería</a>
-      <button class="eyebrow" data-theme-toggle="moderno" style="background:none;border:none;padding:0;text-align:left;color:var(--pi-gold);">Variante moderna</button>
+      <button type="button" class="pi-theme-toggle pi-theme-toggle--menu" data-theme-toggle aria-label="Cambiar tema" title="Cambiar tema" aria-pressed="false">
+        <span class="pi-theme-toggle__icon pi-theme-toggle__icon--moon" aria-hidden="true"></span>
+        <span class="pi-theme-toggle__icon pi-theme-toggle__icon--sun" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
@@ -124,14 +195,24 @@
       </div>
       <p class="gal-desc">Asambleas, brigadas, encuentros con vecinos, jornadas de formación política. La organización tiene rostro, calle y memoria.</p>
     </div>
-    <div class="gal-grid">
-      <figure class="gal-item tall"><img src="https://images.unsplash.com/photo-1680189024736-ff8e3dafc1c7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwzfHxwZW9wbGUlMjBwcm90ZXN0aW5nfGVufDB8fHx8MTc3NzI1NTcwNHww&ixlib=rb-4.1.0&q=85" alt="Marcha"><figcaption class="cap"><p>Crónica</p><p>Marcha nacional · Ciudad de México</p></figcaption></figure>
-      <figure class="gal-item wide"><img src="https://images.unsplash.com/photo-1738875413504-c86fb79132fd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwzfHxtZXhpY28lMjBjaXR5JTIwaGlzdG9yaWNhbHxlbnwwfHx8fDE3NzcyNTU3MDN8MA&ixlib=rb-4.1.0&q=85" alt="Centro histórico"><figcaption class="cap"><p>Crónica</p><p>Centro Histórico · Memoria viva</p></figcaption></figure>
-      <figure class="gal-item"><img src="https://images.unsplash.com/photo-1617490439585-b855defbe904?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwyfHxvbGRlciUyMG1leGljYW4lMjBwZW9wbGV8ZW58MHx8fHwxNzc3MjU1NzAzfDA&ixlib=rb-4.1.0&q=85" alt="Brigadista"><figcaption class="cap"><p>Crónica</p><p>Don Eulalio, brigadista veterano</p></figcaption></figure>
-      <figure class="gal-item"><img src="https://images.pexels.com/photos/16212000/pexels-photo-16212000.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Torre Latinoamericana"><figcaption class="cap"><p>Crónica</p><p>Torre Latinoamericana · Patrimonio</p></figcaption></figure>
-      <figure class="gal-item wide"><img src="https://images.unsplash.com/photo-1680189024769-dfa2be70b133?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxwZW9wbGUlMjBwcm90ZXN0aW5nfGVufDB8fHx8MTc3NzI1NTcwNHww&ixlib=rb-4.1.0&q=85" alt="Encuentro"><figcaption class="cap"><p>Crónica</p><p>Encuentro de bases</p></figcaption></figure>
-      <figure class="gal-item tall"><img src="https://images.unsplash.com/photo-1733856513130-b134b253db06?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxvbGRlciUyMG1leGljYW4lMjBwZW9wbGV8ZW58MHx8fHwxNzc3MjU1NzAzfDA&ixlib=rb-4.1.0&q=85" alt="Brigada"><figcaption class="cap"><p>Crónica</p><p>Brigada barrial · Domingo de organización</p></figcaption></figure>
-    </div>
+    <!-- Fotografía destacada (portada): abre el carrusel modal con las 14 piezas -->
+    <figure class="gal-featured">
+      <button type="button" class="gal-featured__open" data-gallery-open aria-haspopup="dialog" aria-controls="pi-gallery-modal">
+        <img class="gal-featured__img" src="https://i.ibb.co/HTDjFQyc/angel-independencia1.jpg" alt="Ángel de la Independencia, fotografía de portada del movimiento Perspectiva de Izquierda" width="1600" height="900" loading="lazy" decoding="async"/>
+        <span class="gal-featured__overlay">
+          <span class="gal-featured__footer">
+            <span class="gal-featured__caption">
+              <span class="eyebrow gal-featured__kicker">Crónica · Portada</span>
+              <span class="gal-featured__title">Ángel de la Independencia</span>
+            </span>
+            <span class="gal-featured__count eyebrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              <span>Ver galería (14)</span>
+            </span>
+          </span>
+        </span>
+      </button>
+    </figure>
   </section>
 
   <!-- FOOTER -->
@@ -152,7 +233,7 @@
               <li><a href="#inicio">Inicio</a></li>
               <li><a href="#quienes-somos">Quiénes Somos</a></li>
               <li><a href="#galeria">Galería</a></li>
-              <li><button class="eyebrow" data-theme-toggle="moderno" style="background:none;border:none;padding:0;color:var(--pi-gold);cursor:pointer;">Variante moderna</button></li>
+              <li><button type="button" class="pi-theme-toggle pi-theme-toggle--footer" data-theme-toggle aria-label="Cambiar tema" title="Cambiar tema" aria-pressed="false"><span class="pi-theme-toggle__icon pi-theme-toggle__icon--moon" aria-hidden="true"></span><span class="pi-theme-toggle__icon pi-theme-toggle__icon--sun" aria-hidden="true"></span></button></li>
             </ul>
           </div>
           <div>
@@ -190,6 +271,33 @@
     </div>
   </div>
 
+  <!-- Modal de galería: carrusel interactivo (fotos + videos).
+       Datos multimedia en js/gallery-data.js · Lógica en assets/main.js -->
+  <div class="pi-gallery" id="pi-gallery-modal" data-gallery role="dialog" aria-modal="true" aria-label="Galería del movimiento">
+    <div class="pi-gallery__overlay" data-gallery-close></div>
+    <div class="pi-gallery__dialog">
+      <div class="pi-gallery__bar">
+        <p class="pi-gallery__counter eyebrow" data-gallery-counter aria-live="polite">1 / 14</p>
+        <button type="button" class="pi-gallery__close" data-gallery-close aria-label="Cerrar galería">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="pi-gallery__stage">
+        <div class="pi-gallery__viewport" data-gallery-viewport>
+          <div class="pi-gallery__track" data-gallery-track></div>
+        </div>
+        <button type="button" class="pi-gallery__nav pi-gallery__nav--prev" data-gallery-prev aria-label="Anterior">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="pi-gallery__nav pi-gallery__nav--next" data-gallery-next aria-label="Siguiente">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="pi-gallery__thumbs" data-gallery-thumbs role="group" aria-label="Miniaturas de la galería"></div>
+    </div>
+  </div>
+
+  <script src="js/gallery-data.js"></script>
   <script src="assets/main.js"></script>
 </body>
 </html>
